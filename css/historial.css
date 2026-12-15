@@ -1,0 +1,395 @@
+:root {
+    color-scheme: dark;
+    --fondo: #080b10;
+    --panel: #11161e;
+    --panel-alterno: #0e131a;
+    --borde: #252c36;
+    --texto: #e7eaf0;
+    --texto-suave: #929baa;
+    --verde: #a6e900;
+    --naranja: #f0a000;
+    --magenta: #e83bb4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.barra-superior {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    padding: 0 32px;
+    border-bottom: 1px solid #1e242d;
+}
+
+.marca {
+    flex: 0 0 auto;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.marca span {
+    color: var(--verde);
+}
+
+.navegacion {
+    display: flex;
+    align-self: stretch;
+    gap: 34px;
+}
+
+.navegacion a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #b7bdc8;
+    font-size: 12px;
+}
+
+.navegacion a.activa {
+    color: var(--verde);
+    font-weight: 700;
+}
+
+.navegacion a.activa::after {
+    position: absolute;
+    right: -14px;
+    bottom: 0;
+    left: -14px;
+    height: 2px;
+    background: var(--verde);
+    content: "";
+}
+
+.sesion {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    margin-left: auto;
+}
+
+.usuario-label {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--texto-suave);
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.usuario-nombre {
+    font-size: 11px;
+}
+
+.boton-salir {
+    min-width: 82px;
+    padding: 9px 16px;
+    border: 1px solid var(--borde);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--texto);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+main {
+    width: min(100% - 64px, 1440px);
+    margin: 28px auto 40px;
+}
+
+h1 {
+    margin: 0 0 7px;
+    font-size: clamp(24px, 3vw, 30px);
+}
+
+.subtitulo {
+    margin: 0 0 27px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.grafico-panel {
+    padding: 18px 20px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    background: var(--panel);
+}
+
+.grafico-titulo {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.grafico-contenido {
+    width: 100%;
+    overflow: hidden;
+}
+
+#grafico-salas {
+    display: block;
+    width: 100%;
+    height: 170px;
+}
+
+.rejilla {
+    stroke: #252c36;
+    stroke-width: 1;
+}
+
+.texto-grafico {
+    fill: #9aa3b1;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+}
+
+.barra-grafico {
+    fill: var(--verde);
+    opacity: .8;
+}
+
+.sin-datos-grafico {
+    fill: var(--texto-suave);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(2, minmax(130px, 1fr));
+    align-items: end;
+    gap: 14px;
+    margin: 24px 0 0;
+}
+
+.campo label {
+    display: block;
+    margin: 0 0 8px 2px;
+    color: var(--magenta);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+select,
+.boton {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid var(--verde);
+    border-radius: 3px;
+    background: #0d1117;
+    color: var(--texto);
+    font-size: 12px;
+}
+
+select {
+    padding: 0 12px;
+}
+
+.boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 17px;
+    cursor: pointer;
+    font-weight: 700;
+    text-align: center;
+}
+
+.boton-buscar {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: #10150a;
+}
+
+.boton-limpiar {
+    min-width: 150px;
+}
+
+.paginador-modulos {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin: 12px 0 20px;
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.paginador-enlaces {
+    display: flex;
+    gap: 8px;
+}
+
+.paginador-enlaces a {
+    padding: 7px 10px;
+    border: 1px solid var(--borde);
+    border-radius: 3px;
+    color: var(--verde);
+}
+
+.paginador-enlaces a:hover,
+.paginador-enlaces a:focus-visible {
+    border-color: var(--verde);
+}
+
+.tabla-contenedor {
+    margin-top: 2px;
+    overflow-x: auto;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    background: var(--panel);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    text-align: left;
+}
+
+thead {
+    background: #10151c;
+}
+
+th {
+    padding: 13px 15px;
+    color: var(--naranja);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 12px 15px;
+    border-top: 1px solid #222831;
+    color: #c9ced7;
+    font-size: 12px;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--panel-alterno);
+}
+
+.sala-celda {
+    color: var(--texto);
+    font-weight: 700;
+}
+
+.gamemaster {
+    color: var(--verde);
+}
+
+.en-curso {
+    color: #ffd166;
+}
+
+.mensaje {
+    margin: 18px 0 0;
+    padding: 13px 15px;
+    border: 1px solid #674447;
+    border-radius: 4px;
+    background: #251619;
+    color: #ffb8bd;
+}
+
+.sin-resultados {
+    padding: 28px 15px;
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .barra-superior {
+        gap: 22px;
+        padding: 0 22px;
+    }
+
+    .filtros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .boton-limpiar {
+        min-width: 0;
+    }
+
+    .paginador-modulos {
+        justify-content: flex-start;
+    }
+
+    main {
+        width: min(100% - 44px, 1440px);
+    }
+}
+
+@media (max-width: 600px) {
+    .barra-superior {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+        padding: 14px 18px 0;
+    }
+
+    .marca {
+        font-size: 19px;
+    }
+
+    .navegacion {
+        height: 40px;
+        order: 3;
+        width: 100%;
+    }
+
+    .navegacion a.activa::after {
+        right: -8px;
+        left: -8px;
+    }
+
+    .sesion {
+        gap: 12px;
+    }
+
+    .boton-salir {
+        min-width: 64px;
+    }
+
+    main {
+        width: calc(100% - 32px);
+        margin-top: 23px;
+    }
+
+    .subtitulo {
+        line-height: 1.5;
+    }
+
+    .grafico-panel {
+        padding: 15px 12px 8px;
+    }
+
+    #grafico-salas {
+        height: 150px;
+    }
+
+    .filtros {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .tabla-contenedor {
+        margin-top: 16px;
+    }
+}

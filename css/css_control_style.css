@@ -1,0 +1,549 @@
+/* ESTILOS GENERALES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    min-height: 100vh;
+    /* Aquí pondrás la imagen de fondo del Gaming Center. */
+    background-image:
+        linear-gradient(rgba(5, 8, 15, 0.60), rgba(5, 8, 15, 0.65)),
+        url("../img/sala_control.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+/* HEADER */
+
+.header {
+    min-height: 50px;
+    background: #080a0e;
+    border-bottom: 1px solid #252a31;
+
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    gap: 25px;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #a7f000;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    gap: 30px;
+    margin-left: 10px;
+}
+
+.navegacion a {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #aeb5c1;
+    font-size: 12px;
+    padding: 0 5px;
+}
+
+.navegacion a:hover,
+.navegacion a.activo {
+    color: #a7f000;
+}
+
+.navegacion a.activo {
+    border-bottom: 2px solid #a7f000;
+}
+
+.usuario {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.datos-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.datos-usuario small {
+    font-size: 8px;
+    color: #aeb5c1;
+}
+
+.datos-usuario strong {
+    font-size: 11px;
+}
+
+.boton-salir {
+    text-decoration: none;
+    color: white;
+    border: 1px solid #303640;
+    padding: 7px 20px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.boton-salir:hover {
+    background: #a7f000;
+    color: #101510;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    max-width: 1250px;
+    width: 94%;
+    margin: 22px auto 50px;
+}
+
+.titulo-pagina {
+    margin-bottom: 15px;
+}
+
+.directo {
+    color: #a7f000;
+    font-size: 9px;
+}
+
+.directo::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: #a7f000;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+.titulo-pagina h1 {
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+
+/* ESTADÍSTICAS */
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.estadistica {
+    background: #2c421d;
+    min-height: 69px;
+    padding: 12px 14px;
+    border-radius: 3px;
+}
+
+.estadistica small {
+    display: block;
+    color: #c5cbbf;
+    font-size: 8px;
+    margin-bottom: 8px;
+}
+
+.estadistica strong {
+    font-size: 20px;
+}
+
+.estadistica .porcentaje {
+    color: #a7f000;
+}
+
+
+/* FILTROS */
+.zona-filtros {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.filtros {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.filtros a {
+    text-decoration: none;
+    color: white;
+    background: rgba(30, 19, 13, 0.85);
+    border: 1px solid #a7f000;
+    border-radius: 4px;
+    padding: 7px 15px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.filtros a:hover,
+.filtros a.seleccionado {
+    background: #a7f000;
+    color: #111;
+}
+
+
+/* LEYENDA */
+.leyenda {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 9px;
+    color: #c8c8c8;
+}
+
+.leyenda span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.color-libre,
+.color-ocupado {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+}
+
+.color-libre {
+    background: #a7f000;
+}
+
+.color-ocupado {
+    background: #ed36a8;
+}
+
+
+/* TARJETAS DE LAS NUEVE SALAS */
+.salas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tarjeta-sala {
+    display: block;
+    min-width: 0;
+    padding: 13px 15px;
+
+    background: rgba(48, 27, 14, 0.88);
+    border: 1px solid rgba(166, 240, 0, 0.40);
+    border-radius: 4px;
+
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.tarjeta-sala:hover {
+    border-color: #a7f000;
+    background: rgba(48, 35, 20, 0.96);
+    transform: translateY(-3px);
+}
+
+
+/* INFORMACIÓN DE CADA SALA */
+.cabecera-sala {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+}
+
+.tipo-sala {
+    font-size: 8px;
+    color: #c4c9d0;
+}
+
+.numero-sala {
+    font-size: 8px;
+    color: #aeb5c1;
+}
+
+.tarjeta-sala h2 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.informacion-sala {
+    font-size: 10px;
+    color: #aeb5c1;
+    margin-bottom: 12px;
+}
+
+
+/* RECTÁNGULOS DE LOS MÓDULOS */
+.barra-modulos {
+    display: flex;
+    gap: 5px;
+    margin: 14px 0 10px;
+}
+
+.modulo-barra {
+    flex: 1;
+    min-width: 0;
+    height: 11px;
+    border-radius: 2px;
+}
+
+/* Verde = libre. */
+.modulo-barra.libre {
+    background: #304a20;
+}
+
+/* Rosa = ocupado. */
+.modulo-barra.ocupado {
+    background: #ed36a8;
+}
+
+
+/* RESUMEN DE CADA SALA */
+.resumen-sala {
+    border-top: 2px solid #a7f000;
+    padding-top: 9px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    font-size: 9px;
+}
+
+.resumen-sala span:first-child {
+    color: white;
+}
+
+.resumen-sala span:nth-child(2) {
+    color: #a7f000;
+}
+
+.ver-sala {
+    margin-left: auto;
+    color: #ed36a8;
+}
+
+
+/* PORCENTAJE DE OCUPACIÓN */
+.progreso-sala {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.progreso-fondo {
+    flex: 1;
+    height: 5px;
+    background: #343b32;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progreso-ocupado {
+    height: 100%;
+    background: #ed36a8;
+    border-radius: 5px;
+}
+
+.progreso-sala span {
+    color: #a7f000;
+    font-size: 10px;
+}
+
+
+/* TABLETS */
+@media (max-width: 900px) {
+
+    .salas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .estadisticas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* MÓVILES */
+@media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .header {
+        padding: 10px 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .usuario {
+        gap: 10px;
+    }
+
+    .datos-usuario small {
+        font-size: 7px;
+    }
+
+    .datos-usuario strong {
+        font-size: 9px;
+    }
+
+    .boton-salir {
+        padding: 6px 10px;
+        font-size: 9px;
+    }
+
+    .navegacion {
+        order: 3;
+        width: 100%;
+        height: 35px;
+        margin: 0;
+        gap: 20px;
+    }
+
+    .navegacion a {
+        font-size: 10px;
+    }
+
+    .contenedor {
+        width: 95%;
+        margin-top: 15px;
+    }
+
+    .titulo-pagina h1 {
+        font-size: 19px;
+    }
+
+    .estadisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .estadistica {
+        min-height: 60px;
+        padding: 10px;
+    }
+
+    .estadistica small {
+        font-size: 7px;
+    }
+
+    .estadistica strong {
+        font-size: 16px;
+    }
+
+    .zona-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtros {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filtros a {
+        text-align: center;
+        padding: 9px 5px;
+    }
+
+    .leyenda {
+        justify-content: center;
+        font-size: 8px;
+    }
+
+    /* En móvil, cada sala aparece debajo de la anterior. */
+    .salas {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .tarjeta-sala {
+        padding: 13px;
+    }
+
+}
+
+.puesto.puesto-libre {
+    background-color: rgba(132, 204, 22, 0.15);
+    border-color: #84cc16;
+    color: #bef264;
+}
+
+.puesto.puesto-ocupado {
+    background-color: rgba(236, 72, 153, 0.25);
+    border-color: #ec4899;
+    color: #f9a8d4;
+}
+
+.puestos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.puesto {
+    min-width: 64px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* Forzamos el estado individual de cada puesto por encima de .modulo.ocupado */
+.modulo .puesto.puesto-libre,
+.modulo.ocupado .puesto.puesto-libre {
+    background-color: rgba(163, 230, 53, 0.14);
+    border: 1px solid #a3e635;
+    color: #bef264;
+}
+
+.modulo .puesto.puesto-ocupado,
+.modulo.ocupado .puesto.puesto-ocupado {
+    background-color: rgba(236, 72, 153, 0.28);
+    border: 1px solid #ec4899;
+    color: #f9a8d4;
+}
+/* IMAGEN DE LA SALA EN LA TARJETA (la sube el administrador) */
+.imagen-sala {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-bottom: 10px;
+}

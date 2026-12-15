@@ -1,0 +1,200 @@
+/* ESTILOS DE LAS PÁGINAS DE GESTIÓN (CRUD, reservas y puestos)
+   Se carga después de css_control_style.css y historial.css, así reutiliza
+   las tablas, selects y botones que ya tiene el historial. */
+
+/* Fondo como la sala de control */
+body {
+    background-image:
+        linear-gradient(rgba(5, 8, 15, 0.80), rgba(5, 8, 15, 0.85)),
+        url("../img/sala_control.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Cuando hay muchos enlaces en el menú (administrador) */
+.navegacion {
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+/* BLOQUES (formulario de alta, filtros, tabla) */
+.bloque {
+    margin-bottom: 22px;
+    padding: 18px 20px;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    background: var(--panel);
+}
+
+.bloque h2 {
+    margin-bottom: 14px;
+    color: var(--verde);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+/* FORMULARIOS: los campos se colocan solos en columnas */
+.form-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    align-items: end;
+    gap: 14px;
+}
+
+.form-admin input[type="text"],
+.form-admin input[type="password"],
+.form-admin input[type="number"],
+.form-admin input[type="date"],
+.form-admin input[type="time"],
+.form-admin input[type="file"],
+.tabla-contenedor input[type="text"],
+.tabla-contenedor input[type="password"],
+.tabla-contenedor input[type="file"],
+.tabla-contenedor select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--verde);
+    border-radius: 3px;
+    background: #0d1117;
+    color: var(--texto);
+    font-size: 12px;
+}
+
+.form-admin input[type="file"],
+.tabla-contenedor input[type="file"] {
+    padding: 10px;
+}
+
+/* Dentro de la tabla los campos son más pequeños */
+.tabla-contenedor input[type="text"],
+.tabla-contenedor input[type="password"],
+.tabla-contenedor select {
+    min-width: 120px;
+    min-height: 34px;
+}
+
+.tabla-contenedor input[type="file"] {
+    min-width: 200px;
+    min-height: 34px;
+    padding: 6px;
+}
+
+/* BOTONES PEQUEÑOS DE LAS FILAS */
+.acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.acciones form {
+    margin: 0;
+}
+
+.btn {
+    min-height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--verde);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--verde);
+    color: #10150a;
+}
+
+.btn-borrar {
+    border-color: var(--magenta);
+    color: var(--magenta);
+}
+
+.btn-borrar:hover {
+    background: var(--magenta);
+    color: white;
+}
+
+/* MINIATURA DE LA IMAGEN DE LA SALA */
+.miniatura {
+    width: 90px;
+    height: 55px;
+    object-fit: cover;
+    border: 1px solid var(--borde);
+    border-radius: 3px;
+}
+
+.sin-imagen {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+/* ESTADOS (puestos y reservas) */
+.estado {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.estado-verde {
+    background: rgba(166, 233, 0, 0.15);
+    color: var(--verde);
+}
+
+.estado-rosa {
+    background: rgba(232, 59, 180, 0.2);
+    color: var(--magenta);
+}
+
+.estado-naranja {
+    background: rgba(240, 160, 0, 0.18);
+    color: var(--naranja);
+}
+
+.estado-gris {
+    background: #1c232d;
+    color: var(--texto-suave);
+}
+
+.total-resultados {
+    margin: 0 0 10px 2px;
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+/* PESTAÑAS DEL HISTORIAL */
+.pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 6px;
+}
+
+.pestanas a {
+    padding: 9px 16px;
+    border: 1px solid var(--verde);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pestanas a:hover,
+.pestanas a.seleccionado {
+    background: var(--verde);
+    color: #10150a;
+}
+
+@media (max-width: 600px) {
+    .bloque {
+        padding: 14px 12px;
+    }
+
+    .form-admin {
+        grid-template-columns: 1fr;
+    }
+}
